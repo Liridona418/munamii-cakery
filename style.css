@@ -1,0 +1,129 @@
+/* General Reset, skapar en jämn grund så din design ser likadan ut i alla webbläsare*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+/* Body styling, Denna CSS-kod ställer in textens radavstånd till 1,6, bakgrundsfärgen till en ljus krämvit (#fffaf0) och textfärgen till mörkgrå (#333). */
+body {
+    line-height: 1.6;
+    background-color: #fffaf0;
+    color: #333;
+}
+
+/* Header gör att <header>-elementet blir en flexibel behållare med jämnt fördelade barn (space-between), centrerade vertikalt, med 20px padding och en ljus rosa bakgrund (#f8c8dc). */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #ff8fab;
+}
+
+/* Logo - Den här koden gör att logotypen i headern blir 120px hög och behåller sin proportioner (bredden justeras automatiskt) så att den ser bra ut på olika skärmstorlekar. */
+header img {
+    height: 120px; 
+    width: auto;       
+}
+
+/* Den här koden gör att logotypen i headern blir mindre, 80 px hög, på skärmar som är 768 px breda eller smalare, till exempel mobiltelefoner och surfplattor. */
+@media (max-width: 768px) {
+    header img {
+        height: 80px;   /* Smaller logo for mobile/tablet */
+    }
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ff6f91;
+}
+
+/* Footer */
+footer {
+    background-color: #ff8fab;
+    padding: 20px;
+    text-align: center;
+}
+
+footer a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #333;
+}
+
+footer a:hover {
+    color: #ff6f91;
+}
+
+/* Main content */
+main {
+    padding: 40px 20px;
+}
+
+/* Products grid */
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    text-align: center;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+
+.product-card p {
+    font-weight: bold;
+}
+
+/* Product buttons */
+.button-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.button-container button {
+    background-color: #ff6f91;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.button-container button:hover {
+    background-color: #ff4b70;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+    nav {
+        margin-top: 10px;
+    }
+}
