@@ -1,39 +1,50 @@
-/* General Reset, skapar en jämn grund så din design ser likadan ut i alla webbläsare*/
+/* -------------------- RESET -------------------- */
+/* General Reset, skapar en jämn grund så din design ser likadan ut i alla webbläsare */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
+
+/* -------------------- BODY -------------------- */
 /* Body styling, Denna CSS-kod ställer in textens radavstånd till 1,6, bakgrundsfärgen till en ljus krämvit (#fffaf0) och textfärgen till mörkgrå (#333). */
+html, body {
+    height: 100%; /* 🔹 Behövs för att footern ska kunna ligga längst ner */
+}
+
 body {
+    display: flex;               /* 🔹 Gör att sidan blir flexibel i höjdled */
+    flex-direction: column;      /* 🔹 Ordna innehållet vertikalt */
     line-height: 1.6;
     background-color: #fffaf0;
     color: #333;
 }
 
-/* Header gör att <header>-elementet blir en flexibel behållare med jämnt fördelade barn (space-between), centrerade vertikalt, med 20px padding och en ljus rosa bakgrund (#f8c8dc). */
+/* -------------------- HEADER -------------------- */
+/* Header: använder flexbox för att göra innehållet horisontellt, sprida logotyp och nav-länkar med space-between och centrera dem vertikalt */
 header {
-    display: flex;
+    display: flex; /* Gör headern till en flexibel behållare */
     justify-content: space-between;
     align-items: center;
     padding: 20px;
     background-color: #ff8fab;
 }
 
-/* Logo - Den här koden gör att logotypen i headern blir 120px hög och behåller sin proportioner (bredden justeras automatiskt) så att den ser bra ut på olika skärmstorlekar. */
+/* Logo - Den här koden gör att logotypen i headern blir 120px hög */
 header img {
     height: 120px; 
     width: auto;       
 }
 
-/* Den här koden gör att logotypen i headern blir mindre, 80 px hög, på skärmar som är 768 px breda eller smalare, till exempel mobiltelefoner och surfplattor. */
+/* Gör logotypen mindre på mobil */
 @media (max-width: 768px) {
     header img {
-        height: 80px;   /* Smaller logo for mobile/tablet */
+        height: 80px;
     }
 }
 
+/* -------------------- NAVIGATION -------------------- */
 nav a {
     margin-left: 20px;
     text-decoration: none;
@@ -45,11 +56,12 @@ nav a:hover {
     color: #ff6f91;
 }
 
-/* Footer */
+/* -------------------- FOOTER -------------------- */
 footer {
     background-color: #ff8fab;
     padding: 20px;
     text-align: center;
+    margin-top: auto; /* 🔹 Trycker ner footern till botten */
 }
 
 footer a {
@@ -62,12 +74,13 @@ footer a:hover {
     color: #ff6f91;
 }
 
-/* Main content */
+/* -------------------- MAIN -------------------- */
 main {
+    flex: 1; /* 🔹 Gör att main tar all plats mellan header och footer */
     padding: 40px 20px;
 }
 
-/* Products grid */
+/* -------------------- PRODUCTS GRID -------------------- */
 .products-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -97,12 +110,14 @@ main {
     font-weight: bold;
 }
 
-/* Product buttons */
+/* -------------------- PRODUCT BUTTONS -------------------- */
+/* Product knappar, centrerar knapparna och lägger till stil */
 .button-container {
     text-align: center;
     margin-bottom: 30px;
 }
 
+/* Stil för knapparna */
 .button-container button {
     background-color: #ff6f91;
     color: white;
@@ -118,12 +133,32 @@ main {
     background-color: #ff4b70;
 }
 
-/* Responsive layout */
+/* -------------------- TABS -------------------- */
+/* Dessa behövs för att växla mellan Cupcakes & Bröllopstårtor */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
 @media (max-width: 768px) {
     header {
-        flex-direction: column;
+        flex-direction: column; /* 🔹 rättat bort felaktigt snedstreck */
     }
+
     nav {
         margin-top: 10px;
+    }
+
+    .products-container {
+        grid-template-columns: 1fr; /* 🔹 En kolumn på mobil */
+    }
+
+    .product-card {
+        max-width: 300px;
+        margin: 0 auto;
     }
 }
